@@ -18,14 +18,14 @@
 		{if $gContent->hasUpdatePermission() && !$isHistory && !$xrefInfo.item_readonly}
 			{smartlink ititle="Edit" ipackage="liberty" ifile="edit_xref.php" biticon="edit" content_id=$gContent->mInfo.content_id xref_id=$xrefInfo.xref_id}
 		{/if}
-		{if $gContent->hasUpdatePermission() && !$xrefProtected|default:false}
+		{if $gContent->hasUpdatePermission() && !$xrefProtected|default:false && !$xrefInfo.item_level}
 			{if $isHistory}
 				{smartlink ititle="Restore" ipackage="liberty" ifile="edit_xref.php" biticon="edit" content_id=$gContent->mInfo.content_id xref_id=$xrefInfo.xref_id expunge=-1}
 			{else}
 				{smartlink ititle="Archive" ipackage="liberty" ifile="edit_xref.php" biticon="archive-insert" content_id=$gContent->mInfo.content_id xref_id=$xrefInfo.xref_id expunge=1}
 			{/if}
 		{/if}
-		{if $gContent->hasExpungePermission() && !$xrefProtected|default:false}
+		{if $gContent->hasExpungePermission() && !$xrefProtected|default:false && !$xrefInfo.item_level}
 			{smartlink ititle="Delete" ipackage="liberty" ifile="edit_xref.php" biticon="user-trash" content_id=$gContent->mInfo.content_id xref_id=$xrefInfo.xref_id expunge=3}
 		{/if}
 	</span>
