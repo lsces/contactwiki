@@ -15,7 +15,7 @@
 		{if $gContent->hasUpdatePermission()}
 			{smartlink ititle="Set as Thumbnail" ipackage="liberty" ifile="edit_xref.php" biticon="image-x-generic" content_id=$gContent->mInfo.content_id xref_id=$xrefInfo.xref_id fSetAsThumbnail=1}
 		{/if}
-		{if $gContent->hasUpdatePermission() && !$isHistory && $xrefInfo.multiple neq -1}
+		{if $gContent->hasUpdatePermission() && !$isHistory && !$xrefInfo.item_readonly}
 			{smartlink ititle="Edit" ipackage="liberty" ifile="edit_xref.php" biticon="edit" content_id=$gContent->mInfo.content_id xref_id=$xrefInfo.xref_id}
 		{/if}
 		{if $gContent->hasUpdatePermission() && !$xrefProtected|default:false}
