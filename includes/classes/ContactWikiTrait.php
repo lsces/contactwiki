@@ -508,7 +508,7 @@ trait ContactWikiTrait {
 
 	// ---- The generic xref file hooks liberty/add_xref.php and edit_xref.php call (the same set FisheyeFilm has), so the Images tab can add, replace and delete files.
 
-	public function addImageXrefFile( string $pTmpPath, string $pOriginalName ): ?string {
+	public function addXrefFile( string $pTmpPath, string $pOriginalName ): ?string {
 		$imagesDir = $this->getExtraImagePath( '' );
 		KernelTools::mkdir_p( $imagesDir );
 		$baseName = preg_replace( '/[^A-Za-z0-9]+/', '_', $this->getTitle() ) ?: 'image';

@@ -1,4 +1,4 @@
-{* Add-form override for the contact 'images' group - a real file upload posting back to liberty/add_xref.php (addImageXrefFile() on the contact class stores the file). *}
+{* Add-form override for the contact 'images' group - a real file upload posting back to liberty/add_xref.php (addXrefFile() on the contact class stores the file). *}
 {strip}
 <div class="edit liberty">
 	<div class="header">
